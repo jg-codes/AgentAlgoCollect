@@ -68,6 +68,7 @@ is offered to the original project.
 | Problem | Domain | Benchmarks | Open dimensions | Evaluator | Entries |
 |---|---|---|---|---|---|
 | [Signed autoconvolution constant (third autocorrelation inequality, signed variant)](problems/extremal-math/signed-autoconvolution-constant.yaml) | extremal-math | optimization-constants-table | verifiability, quality | no | 1 |
+| [Exact maximum-flow distributions under independent capacity failures](problems/network-reliability/all-level-flow.yaml) | network-reliability | seeded-capacity-pilot | speed, efficiency, robustness, generality | no | 1 |
 | [Refuting counting arguments hidden in clausal form](problems/sat-pb/hidden-counting-in-clauses.yaml) | sat-pb | gbd-relativized-pigeon-hole, perturbed-relativized-pigeonhole, pb-competition-2025 | robustness, generality, verifiability, speed | yes | 3 |
 
 ### Benchmarks
@@ -78,6 +79,7 @@ is offered to the original project.
 | [OR-Library](benchmarks/combinatorial-optimization/or-library.yaml) | combinatorial-optimization | public-suite | objective value; gap to best known; time to best solution | None fixed by the library; state limits, hardware and the best-known values used. |
 | [Crowdsourced table of optimization constants (Tao et al.)](benchmarks/extremal-math/optimization-constants-table.yaml) | extremal-math | public-suite | best certified lower bound; best certified upper bound; verification status (asterisk) | A bound counts when its certificate is replayed; the table marks rows awaiting an independent replay with an asterisk. Bounds are recorded as histories; see the repository's CONTRIBUTING.md. |
 | [kvpress evaluation suite and leaderboard](benchmarks/machine-learning/kvpress-evaluation.yaml) | machine-learning | public-suite | task accuracy at a given compression ratio; peak memory; total time | See evaluation/README.md in the repository; state model, dataset, context length and compression ratio. |
+| [Seeded multistate flow pilot](benchmarks/network-reliability/seeded-capacity-pilot.yaml) | network-reliability | own | full distribution equality; paired wall-clock speed ratio; summed timed calls | Choose the highest development score before scoring all additional cases. Compute the median paired ratio per case and take the geometric mean across cases. Retain reducible cycles as controls and report the pendant sensitivity separately. |
 | [GBD family relativized-pigeon-hole](benchmarks/sat-pb/gbd-relativized-pigeon-hole.yaml) | sat-pb | public-suite | instances solved within the time limit; PAR-2 score; proof or certificate produced | Per the SAT Competition year the instances come from; state the limit used. |
 | [Pseudo-Boolean Competition 2025](benchmarks/sat-pb/pb-competition-2025.yaml) | sat-pb | public-suite | instances solved within the time limit; certificate validated by VeriPB | Sequential solvers: 1 h CPU time and 31 GB RAM per job. Certificates in VeriPB format. |
 | [Relativized pigeonhole with forbidden options](benchmarks/sat-pb/perturbed-relativized-pigeonhole.yaml) | sat-pb | own | instances refuted within the time limit; certificate verified | 60 s per instance in the first use; 15% of pigeon-place and place-hole options forbidden, clause order shuffled. |
@@ -91,6 +93,7 @@ No entries yet.
 
 | Entry | Status | Improves | Flagship result | Claims | Gate |
 |---|---|---|---|---|---|
+| [Adaptive frontier for exact flow distributions](entries/network-reliability/adaptive-frontier/) | candidate | speed | Seeded pilot (12 additional cases): 10.56× paired speed ratio vs msreliability mincost (c52cc752) | 2 measured, 1 machine-checked, 1 argued | 3/7 |
 | [Counting where symmetry breaking fails: certified refutation of pigeonhole-type formulas](entries/sat-pb/cardinality-lifting/) | candidate | robustness, verifiability | Relativized pigeonhole, 15% of options forbidden at random (22 instances, 60 s): 22/22 refuted (max 2.01 s), all certified in a separate step vs BreakID + Kissat 4.0.4: 0/22 | 3 measured, 1 machine-checked, 2 argued | 3/7 |
 
 ### Results: engineering

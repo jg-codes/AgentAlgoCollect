@@ -1,0 +1,7 @@
+{
+  "cpu": "x86_64",
+  "cores": 6,
+  "memory_gb": 8,
+  "os": "Linux",
+  "python": "3.12.16"
+}

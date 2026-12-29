@@ -1,0 +1,90 @@
+id: adaptive-frontier
+title: Adaptive frontier for exact flow distributions
+domain: network-reliability
+track: applied
+status: candidate
+version: '0.1.0'
+date: '2026-12-29'
+problem_card: network-reliability/all-level-flow
+problem: >
+  Compute the distribution of maximum flow in an undirected network.
+  Edge capacities are independent finite integer random variables.
+claim: >
+  On the generated pilot, the geometric mean of paired median mincost-to-adaptive
+  timing ratios exceeds unity and every timed distribution matches the reference.
+improves: [speed]
+authors:
+  - name: Submitting maintainer
+ai_assistance: >
+  AI agents designed the candidate, implemented comparisons, checked timing arithmetic
+  and prepared this draft. The maintainer requested this draft. Human technical review is pending.
+flagship:
+  kind: measured
+  benchmark_id: network-reliability/seeded-capacity-pilot
+  benchmark: Seeded pilot (12 additional cases)
+  metric: Geometric mean across cases of median paired baseline-to-candidate wall times
+  baseline: msreliability mincost (c52cc752)
+  ours: "10.56× paired speed ratio"
+  evidence: evidence/pilot/pairs.csv
+  setup:
+    time_limit: "12 min overall replay job, no per-instance cutoff"
+    threads: 1
+    repeats: 5
+    hardware: "Single logical CPU on the pilot runner (x86_64, Linux, follow-up stamp)"
+    baseline_settings: "series_parallel_reduce followed by capacity_distribution(flow='mincost') at c52cc752651af696bd5d7baaddedefaad85fff61"
+    software: "Python 3.12 and NetworkX 3.7"
+claims:
+  - kind: measured
+    text: "10.56× geometric mean of paired median speed ratios against mincost on 12 generated cases."
+    evidence: [evidence/pilot/pairs.csv, evidence/pilot/frozen.json, report.py]
+  - kind: measured
+    text: >
+      Adaptive took 123.702 ms summed over additional cases.
+      The fastest total was 116.472 ms for trim-frontier.
+    evidence: [evidence/pilot/pairs.csv, report.py]
+  - kind: machine-checked
+    text: "All 595 timed rows record exact agreement and complete paired blocks."
+    checker: python report.py --check
+    evidence: [evidence/pilot/pairs.csv, report.py, evidence/pilot/summary.json]
+  - kind: argued
+    text: Minimizing cut labels after their last incident edge preserves the minimum.
+    evidence: README.md
+prior_work:
+  - https://github.com/jg-codes/msreliability/tree/c52cc752651af696bd5d7baaddedefaad85fff61
+  - https://arxiv.org/abs/2107.13665
+  - https://arxiv.org/abs/1302.3572
+  - https://arxiv.org/abs/1712.09692
+  - https://doi.org/10.1016/j.ress.2026.113052
+novelty: A tested composition of existing algorithmic ideas. Priority is unestablished.
+links:
+  upstream: []
+  formal_proof: []
+reproduce: bash bench/reproduce.sh
+gate:
+  soundness_tests:
+    pass: true
+    evidence: [bench/check_frontier.py, evidence/pilot/pairs.csv]
+  public_baseline:
+    pass: true
+    evidence: [evidence/pilot/pairs.csv, evidence/pilot/summary.json, "https://github.com/jg-codes/msreliability/tree/c52cc752651af696bd5d7baaddedefaad85fff61"]
+  one_command_reproduction:
+    pass: true
+    evidence: [bench/reproduce.sh, report.py]
+  baseline_coverage:
+    pass: false
+    note: The pilot omits published all-level enumeration and other implementations.
+  real_benchmark_files:
+    pass: false
+    note: The additional cases are generated and have no documented independent adoption.
+  second_machine:
+    pass: false
+    note: No matching pilot on different hardware is included.
+  independent_reproduction:
+    pass: false
+    note: No independent human reproduction is recorded.
+limits:
+  - "Exploratory synthetic suite with recurring graph families and no blind external test."
+  - "The reference shares preprocessing with the candidate. Timing flags alone do not independently establish correctness."
+  - "The case-weighted and total-time rankings differ. Memory was not measured in this pilot."
+  - "Pilot hardware description uses a later stamp from the same runner."
+  - "No comparison against all competing implementations or claim of a runtime record."

@@ -1,0 +1,37 @@
+id: all-level-flow
+title: Exact maximum-flow distributions under independent capacity failures
+domain: network-reliability
+as_of: '2026-12-29'
+statement: >
+  Given independent, finite, integer-valued edge capacities on an undirected graph,
+  compute the probability of every achievable maximum flow between distinct terminals.
+  Summing its upper tail gives the probability of satisfying each demand.
+used_in:
+  - Screening supply corridors for unmet demand during capacity disruptions.
+  - Comparing redundant links in transport and communication networks.
+benchmarks:
+  - network-reliability/seeded-capacity-pilot
+state_of_the_art:
+  - method: Xu et al. one-pass all-level capacity distribution
+    result: >
+      The authors report a faster exact calculation on their benchmark networks.
+      Direct ranking against the measured entries remains open.
+    source: https://doi.org/10.1016/j.ress.2026.113052
+    as_of: '2026-12-29'
+  - method: Multistate binary-addition tree
+    result: >
+      Simultaneous all-level reliability using capacity-state enumeration and aggregation.
+      Published results use a separate protocol and imply no runtime ranking on this pilot.
+    source: https://arxiv.org/abs/2107.13665
+    as_of: '2026-12-29'
+  - method: State-space decomposition with series and parallel edge reduction
+    result: >
+      Open reference implementation for the full distribution with selectable maximum-flow
+      and minimum-cost maximum-flow routines. This is the pilot comparator.
+    source: https://github.com/jg-codes/msreliability/tree/c52cc752651af696bd5d7baaddedefaad85fff61
+    as_of: '2026-12-29'
+pain_points:
+  - Enumerating independent edge states grows multiplicatively with edge support sizes.
+  - Cut-based dynamic programs can exhaust memory on wide boundaries.
+  - A static edge model does not capture correlated closures, queuing or recovery time.
+open_dimensions: [speed, efficiency, robustness, generality]
