@@ -1,0 +1,17 @@
+id: seeded-capacity-pilot
+title: Seeded multistate flow pilot
+domain: network-reliability
+kind: own
+url: https://github.com/jg-codes/AgentAlgoCollect/tree/main/entries/network-reliability/adaptive-frontier/bench
+generator: entries/network-reliability/adaptive-frontier/bench/hunt.py
+size: Fixed development cases followed by every generated cycle, ladder, pendant and wheel instance.
+measures: [full distribution equality, paired wall-clock speed ratio, summed timed calls]
+protocol: >-
+  Choose the highest development score before scoring all additional cases.
+  Compute the median paired ratio per case and take the geometric mean across cases.
+  Retain reducible cycles as controls and report the pendant sensitivity separately.
+access: >
+  Run the bundled generator with the seed in evidence/pilot/summary.json.
+  Instance families and support rules are public. This pilot has no hidden test set.
+adopted_by: []
+as_of: '2026-12-29'
