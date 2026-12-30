@@ -17,4 +17,4 @@ select = ["E", "F", "W", "I", "UP", "B"]
 "tools/scan_sensitive.py" = ["E501"]  # long regular expressions
 
 [tool.pytest.ini_options]
-testpaths = ["entries", "tools"]
+testpaths = ["entries", "tools", "methods"]
