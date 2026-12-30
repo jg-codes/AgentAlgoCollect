@@ -1,0 +1,18 @@
+id: ihtp-paired-starts
+title: IHTP with paired starting schedules
+domain: combinatorial-optimization
+kind: own
+url: https://github.com/jg-codes/AgentAlgoCollect/tree/main/entries/combinatorial-optimization/ihtp-warm-starts/experiment
+generator: entries/combinatorial-optimization/ihtp-warm-starts/experiment/replay.py
+size: "12 synthetic instances, two pressure settings, two feasible starts per instance."
+measures:
+  - hard violations
+  - change in weighted penalty at a fixed CPU limit
+protocol: >-
+  Match input, start, seed and compute. Average paired savings over seeds within each
+  case, then across cases. Charge failed runs the starting cost and report failures.
+access: >-
+  The generator and manifest are in the linked experiment directory. Run python3 -B
+  replay.py verify there. The run instructions credit IHTC 2024 and the reference solver.
+as_of: "2026-12-30"
+adopted_by: []

@@ -1,0 +1,91 @@
+id: ihtp-warm-starts
+title: Does adaptive search beat SDU on hospital timetables?
+domain: combinatorial-optimization
+track: applied
+problem_card: combinatorial-optimization/ihtp
+improves: [quality]
+status: negative
+version: "1.0.0"
+date: "2026-12-30"
+problem: >-
+  Hospital scheduling algorithms can inherit good decisions from earlier schedules.
+  How much does adapting the choice of search moves help once both solvers start from the same decisions?
+claim: >-
+  On the twelve fresh cases with strong starts, adaptive search incurred higher mean
+  paired cost than the warm-start adaptation of SDU-IMADA under equal CPU limits.
+flagship:
+  benchmark: "12 synthetic IHTP cases, strong starts, two seeds"
+  metric: "Mean paired cost saving relative to adapted SDU, averaged over seeds within cases"
+  baseline: "SDU-IMADA 7a3ed16 with warm-start adapter"
+  ours: "15.93% higher cost, 12 losses"
+  evidence: report.md
+  kind: measured
+  benchmark_id: combinatorial-optimization/ihtp-paired-starts
+  setup:
+    time_limit: "10 CPU seconds per run including worker startup and output"
+    threads: 1
+    hardware: "AMD EPYC-Milan, one logical CPU, Linux, GCC 13.3 and CPython 3.12.3"
+    repeats: 2
+    baseline_settings: >-
+      SDU-IMADA 7a3ed16d20dc1d07fa52dd70e3dd0d20dc662bba, common starting schedule,
+      four configurations run serially with scaled CPU clocks. Seeds 71039 and 80387.
+claims:
+  - text: "Mean adaptive saving was −15.92684% against adapted SDU and +0.00048% against the fixed mix on strong starts."
+    kind: measured
+    evidence: [evidence/runs.csv, report.md, bench/score.py]
+  - text: "Unscheduled elective penalties account for 5,135 of the 5,613.5 excess points in the sum of seed-averaged costs."
+    kind: measured
+    evidence: [evidence/runs.csv, report.md]
+  - text: "On the 60 historical cases, adaptive retained 49,741 of the 51,109-point difference between the competition and December 28 starts."
+    kind: measured
+    evidence: [evidence/runs.csv, evidence/input-credits.csv, report.md]
+links:
+  upstream:
+    - target: "Separate elective-admission fix, submitted after the experiment"
+      url: https://github.com/Arthod/ihtc2024-imada-submission/pull/1
+      state: open
+  formal_proof: []
+authors:
+  - name: Johannes Gast
+ai_assistance: >-
+  Johannes Gast set the research question, requested equal compute and directed disclosure
+  of the negative outcome. AI agents helped implement and run the experiment. Codex
+  prepared the replay, checked the arithmetic and source credits, and drafted the report.
+  No independent replication or personal review of every schedule is claimed.
+prior_work:
+  - "Ceschia, Rosati, Schaerf, Smet, Vanden Berghe and Zanazzo (2025), IHTC 2024, https://doi.org/10.1016/j.ordal.2025.200481"
+  - "Ahmad Mahir Othman and Marco Chiarandini, SDU-IMADA, https://doi.org/10.1016/j.ordal.2026.200513"
+  - "IHTC organizers and individual timetable authors, identified by file in evidence/input-credits.csv"
+novelty: >-
+  A matched test of one move-selection rule and a record of how much starting quality
+  survived search. The reference method and earlier schedules belong to their cited authors.
+reproduce: "python3 -B bench/reproduce.py"
+gate:
+  soundness_tests:
+    pass: true
+    evidence: [bench/test_ihtp_score.py, experiment/audit.py, experiment/replay.py, evidence/runs.csv]
+  public_baseline:
+    pass: true
+    evidence: [experiment/pins.json, experiment/sdu/warm.cpp, experiment/README.md, evidence/runs.csv]
+    note: "The public solver needed a common-start adapter and a CPU clock. These changes are included."
+  one_command_reproduction:
+    pass: true
+    evidence: [bench/reproduce.py, experiment/replay.py, experiment/README.md, report.md]
+    note: "Recompute all reported effects offline. For a new timed run use python3 -B experiment/replay.py full."
+  baseline_coverage:
+    pass: false
+    note: "We did not run overall competition winner v777v or the full field of alternative solvers."
+  real_benchmark_files:
+    pass: false
+    note: "The primary cases are synthetic. The 60 competition cases were used during development."
+  second_machine:
+    pass: false
+    note: "The complete timed comparison was measured on one host."
+  independent_reproduction:
+    pass: false
+    note: "An independent team has yet to repeat the experiment."
+limits:
+  - "Two seeds and 12 instances from a known generator cannot establish performance across hospitals."
+  - "Common input preparation and independent scoring are outside the search allowance."
+  - "The historical comparison uses one seed. Selected submission costs are separate from that comparison."
+  - "Saved outcomes support arithmetic replay. A new search can visit different states under the same time limit."

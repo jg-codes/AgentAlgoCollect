@@ -10,6 +10,7 @@ Failed comparisons stay in the registry.
 |---|---|
 | [Review a result](#registry) | Trace a claim from the table to its inputs, baseline and evidence. |
 | [Run a worked example](methods/warm-start-attribution/) | Separate inherited gains from search gains with four matched runs. Python only. |
+| [Inspect a failed experiment](entries/combinatorial-optimization/ihtp-warm-starts/) | See how a promising historical result reversed on fresh hospital timetables. |
 | [Contribute](CONTRIBUTING.md) | Report a failed replay, add a benchmark, test a proposal or submit a result. |
 | [Use the registry from an agent](AGENTS.md) | List entries, commands, limitations and missing checks in JSON. |
 
@@ -35,7 +36,7 @@ engineering. The **Gate** column counts criteria with linked evidence. Criteria 
 
 | Problem | Domain | Benchmarks | Open dimensions | Evaluator | Entries |
 |---|---|---|---|---|---|
-| [Integrated Healthcare Timetabling Problem](problems/combinatorial-optimization/ihtp.yaml) | combinatorial-optimization | ihtp | quality, robustness, efficiency, verifiability | no | 0 |
+| [Integrated Healthcare Timetabling Problem](problems/combinatorial-optimization/ihtp.yaml) | combinatorial-optimization | ihtp, ihtp-paired-starts | quality, robustness, efficiency, verifiability | no | 1 |
 | [Signed autoconvolution constant (third autocorrelation inequality, signed variant)](problems/extremal-math/signed-autoconvolution-constant.yaml) | extremal-math | optimization-constants-table | verifiability, quality | no | 1 |
 | [Refuting counting arguments hidden in clausal form](problems/sat-pb/hidden-counting-in-clauses.yaml) | sat-pb | gbd-relativized-pigeon-hole, perturbed-relativized-pigeonhole, pb-competition-2025 | robustness, generality, verifiability, speed | yes | 3 |
 
@@ -43,6 +44,7 @@ engineering. The **Gate** column counts criteria with linked evidence. Criteria 
 
 | Benchmark | Domain | Kind | Measures | Protocol |
 |---|---|---|---|---|
+| [IHTP with paired starting schedules](benchmarks/combinatorial-optimization/ihtp-paired-starts.yaml) | combinatorial-optimization | own | hard violations; change in weighted penalty at a fixed CPU limit | Match input, start, seed and compute. Average paired savings over seeds within each case, then across cases. Charge failed runs the starting cost and report failures. |
 | [IHTC 2024 hospital timetabling instances](benchmarks/combinatorial-optimization/ihtp.yaml) | combinatorial-optimization | public-suite | hard constraint violations; weighted penalty (lower is better) | Require zero violations under the official validator. Compare schedules per instance. For solver comparisons, match starts, seeds, hardware, threads and CPU limits. |
 | [MIPLIB 2017](benchmarks/combinatorial-optimization/miplib-2017.yaml) | combinatorial-optimization | public-suite | instances solved within the time limit; time to optimality; gap to best known | Instances are tagged easy (solved within one hour by an out-of-the-box solver), hard or open. |
 | [OR-Library](benchmarks/combinatorial-optimization/or-library.yaml) | combinatorial-optimization | public-suite | objective value; gap to best known; time to best solution | None fixed by the library; state limits, hardware and the best-known values used. |
@@ -61,6 +63,7 @@ No entries yet.
 
 | Entry | Status | Dimensions tested | Flagship result | Claims | Gate |
 |---|---|---|---|---|---|
+| [Does adaptive search beat SDU on hospital timetables?](entries/combinatorial-optimization/ihtp-warm-starts/) | negative | quality | 12 synthetic IHTP cases, strong starts, two seeds: 15.93% higher cost, 12 losses vs SDU-IMADA 7a3ed16 with warm-start adapter | 3 measured | 3/7 |
 | [Counting where symmetry breaking fails: certified refutation of pigeonhole-type formulas](entries/sat-pb/cardinality-lifting/) | candidate | robustness, verifiability | Relativized pigeonhole, 15% of options forbidden at random (22 instances, 60 s): 22/22 refuted (max 2.01 s), all certified in a separate step vs BreakID + Kissat 4.0.4: 0/22 | 3 measured, 1 machine-checked, 2 argued | 3/7 |
 
 ### Results: engineering
