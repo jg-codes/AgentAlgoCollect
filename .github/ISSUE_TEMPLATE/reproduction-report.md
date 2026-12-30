@@ -1,14 +1,16 @@
 ---
 name: Reproduction report
-about: You reran an entry (whether or not it matched)
+about: Record a match or the first difference in an attempted reproduction
 ---
 
-**Entry:**
+**Entry and commit**
 
-**Command run:**
+**Scope** (score calculation, inputs, solver rerun, independent implementation or proof)
 
-**Output** (paste the final lines):
+**Command and working directory**
 
-**Machine** (CPU, cores, RAM, OS, Python and solver versions):
+**Expected and observed values** (include denominator and first difference)
 
-**Matches the entry's README?** yes / no (what differs):
+**Machine class, budget and versions** (use `python tools/stamp.py --coarse`, omit identifying information)
+
+**Remaining checks and AI assistance**

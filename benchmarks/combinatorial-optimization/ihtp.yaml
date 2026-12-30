@@ -1,0 +1,23 @@
+id: ihtp
+title: IHTC 2024 hospital timetabling instances
+domain: combinatorial-optimization
+kind: public-suite
+url: https://ihtc2024.github.io/index.html#section3
+source: https://doi.org/10.1016/j.ordal.2025.200481
+size: >-
+  60 JSON instances (i01–i30 and m01–m30) from the competition and final rounds.
+  Excludes debugging instances and later extensions.
+measures:
+  - hard constraint violations
+  - weighted penalty (lower is better)
+protocol: >-
+  Require zero violations under the official validator. Compare schedules per instance.
+  For solver comparisons, match starts, seeds, hardware, threads and CPU limits.
+access: >-
+  Download ihtc2024_competition_instances.zip and ihtc2024_final_instances.zip
+  from the linked page. See the Validator section for the scoring program.
+  The organizers specify CC BY 4.0 for instances at https://ihtc2024.github.io/ihtp/index.html
+  and request credit to IHTC 2024, https://ihtc2024.github.io/ and the cited paper.
+  Check separate terms for code and contributed schedules. Cite each parent schedule
+  and its credited contributor using the dated upper-bound table.
+as_of: "2026-12-30"

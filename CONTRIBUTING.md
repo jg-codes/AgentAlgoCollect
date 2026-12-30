@@ -1,73 +1,89 @@
-# Contributing
+# Contributing to AgentAlgoCollect
 
-Benchmarked improvements found with AI agents are welcome here. So are improvements found by hand,
-engineering fixes that make a known algorithm faster, leaner or simpler, benchmarks, ideas that
-still need testing, and results that did not work out.
+The quickest useful contribution is a replay. Pick an entry you did not write, run its check
+and tell us where your output first differs. Agreement and disagreement both help.
 
-## Ways to contribute
+| I want to… | Start here | What to include |
+|---|---|---|
+| Repeat a result | [Reproduction report](https://github.com/jg-codes/AgentAlgoCollect/issues/new?template=reproduction-report.md) | Revision, command, machine class, actual result and first mismatch |
+| Correct an error | [Error report](https://github.com/jg-codes/AgentAlgoCollect/issues/new?template=error-report.md) | File, counterexample or source, and the affected claim |
+| Contribute a result or a failed idea | [Entry proposal](https://github.com/jg-codes/AgentAlgoCollect/issues/new?template=entry-proposal.md) | Problem, strongest baseline, budget, outcome that would refute it |
+| Add a benchmark | [Benchmark suggestion](https://github.com/jg-codes/AgentAlgoCollect/issues/new?template=benchmark-suggestion.md) | Stable link, access terms, scoring rule and date checked |
+| Add a problem, evaluator or reusable method | [Templates](templates/) and [worked method](methods/warm-start-attribution/) | A focused PR with sources, an example and checks appropriate to the change |
 
-1. **Reproduce an entry.** Run its `reproduce` command on your machine and open a pull request
-   that adds your output and machine details under `evidence/`. This is what confirms an entry.
-2. **Add a result.** Open an "Entry proposal" issue first: the problem, the baseline and the
-   benchmark. Then copy `templates/entry/` to `entries/<domain>/<your-entry>/` and open a pull request.
-3. **Add a benchmark.** Benchmarks are wanted: public suites, instance sets published with papers,
-   generators, and your own where none exists. Copy `templates/benchmark/` to
-   `benchmarks/<domain>/`. Only add what you have checked; give the link and the date.
-4. **Add or update a problem card.** Describe a problem (use, benchmarks, state of the art with
-   sources, pain points) from `templates/problem/`, or correct an outdated one.
-5. **Take on a challenge.** Where a problem card has an evaluator, run your method or your agent
-   against it (`python evaluators/<domain>/<name>.py your_candidate.py`) and submit the result as
-   an entry. Evaluators for other problem cards are welcome too.
-6. **Add a proposal.** An idea without results can be entered with the label `proposed`, if it
-   names a benchmark, a baseline and what would refute it. Anyone may pick up an open proposal.
-7. **Strengthen a claim.** Turn an `argued` claim into a `machine-checked` one, for example with a
-   Lean proof, or into a `measured` one with a test. Link the proof repository and commit.
-8. **Carry it upstream.** If you open an issue or pull request in the original project, add it
-   under `links.upstream` with its state.
-9. **Report an error.** If a number, a claim or a citation is wrong, open an issue or a pull request.
+## Reproduce a result
 
-## Contributions made with AI agents
+1. Read the entry README and `entry.yaml` at a fixed commit. Review any code before running it.
+2. Run the stated command **from the entry folder**. Distinguish recalculating a table from
+   generating inputs, executing a solver, checking its output or independently reimplementing it.
+3. Save a small, sanitized record with `python tools/stamp.py --coarse` from the repository root.
+   Keep the original evidence intact. For a replay PR, add a separate record under the entry's
+   `evidence/` folder. Say what matched and which checks remain open.
 
-- A named person submits the contribution and answers for it.
-- `ai_assistance` in `entry.yaml` says what the agent did and what a person checked.
-- The same gate applies to everyone. An agent's fluent write-up is not evidence; run files are.
-- `agents/` and `skills/` hold the role definitions and procedures used for the existing entries.
-  You can point your own agent at them.
+## Submit a result
 
-## Rules for a new entry
+Open an Entry proposal issue first. If you already ran the experiment, say so and distinguish
+decisions made before and after the results. A proposal with no results can be published as
+`proposed`. Include the benchmark, baseline and `refuted_if` condition.
 
-- One entry per pull request, in one folder. Choose an existing domain folder; propose a new
-  domain in the issue if none fits.
-- Choose the track: `theory`, `applied` or `engineering`. Each has its own criteria.
-- New entries start as **proposed**, **candidate** or **negative**. See [PROTOCOL.md](PROTOCOL.md).
-- Mark every claim as `measured`, `machine-checked` or `argued`.
-- Name the problem card and the dimensions the entry improves; report what the gain costs elsewhere.
-- `python tools/scan_sensitive.py`, `python tools/gate.py`, `python tools/registry.py --check`,
-  `ruff check .` and `pytest -q` pass.
-- Keep `evidence/` small (raw result files, not benchmark instances). Fetch or generate large
-  files by script and record checksums.
-- State AI assistance in `entry.yaml`. Entries written with AI agents are welcome; unverified
-  claims are not.
-- Cite prior work, including work that reduces the novelty of your result.
+Use one result per pull request. Copy [templates/entry](templates/entry/) into
+`entries/<domain>/<id>/`. Choose an existing domain or propose a new one in the issue.
+Reuse or add the [problem](templates/problem/) and [benchmark](templates/benchmark/) descriptions.
+If you test an evaluator, describe what you tuned and how the evaluation instances were kept apart.
 
-## Privacy and secrets
+| Track | What a reviewer will look for |
+|---|---|
+| Applied | A strong public implementation on the same inputs and budget, tests and a reproducible comparison |
+| Engineering | Preserved behavior, a pinned reference and comparable resource measurements |
+| Theory | A checkable argument, assumptions, prior results and the exact boundary of any proof assistant's check |
 
-Nothing that identifies a person or a machine belongs in this repository: host names, user names,
-home paths, network addresses, serial numbers, e-mail addresses, keys or tokens. Benchmarks need
-the hardware class, so record it with `python tools/stamp.py`, which leaves identity out.
-`tools/scan_sensitive.py` blocks such data at commit time (`pre-commit install`) and on every pull
-request. It reports findings and does not rewrite files, so that evidence is never changed silently.
+Read the [track criteria](PROTOCOL.md) before choosing a label. A negative result needs the same
+minimum evidence as a candidate. Only independent work can complete the independent checks.
+Link upstream issues, pull requests and formal proofs in `entry.yaml`. Keep rejected offers and
+failed replications visible. A maintainer can help decide which claim the evidence supports.
 
-## Review
+### What changed?
 
-A maintainer checks each pull request against the checklist in the pull request template: the
-flagship number is traced from the README to the evidence file, the baseline is a strong public
-method with the alternatives listed, the reproduction command is run, and the wording claims no more than the evidence shows.
+- Identify the strongest relevant alternative you ran. Name stronger alternatives you could
+  not run and explain why. Cite the published method and the exact implementation separately.
+- Pin data, generator, input hashes, command, seeds, hardware class and resource limits.
+  Record actual use. Include preprocessing in the budget or report its cost separately.
+- Define direction, denominator, failure handling and the unit of comparison. Average repeats
+  within each instance before comparing cases. Preserve ties, invalid runs and adverse effects.
+- For a warm start, credit the exact starting file and its author. Record its initial score.
+  Give both algorithms the same file, repeat with an earlier start and use the
+  [attribution tool](methods/warm-start-attribution/). A head start can disappear during search.
+- Mark claims as measured, machine-checked or argued. Generate numerical tables from
+  `evidence/` with a script. Link each passed criterion to evidence. Keep links and checksums for
+  large or restricted inputs instead of redistributing them.
 
-## License and sign-off
+### Credit, authorship and privacy
 
-Code contributions are accepted under Apache-2.0, text and data under CC BY 4.0 (see `NOTICE`).
-Sign your commits (`git commit -s`) to certify you have the right to submit them (Developer
-Certificate of Origin). Contributors are credited in the entries they author or reproduce.
+A named person answers for each submission. Describe what AI tools drafted, executed and checked,
+and what a person checked, in `ai_assistance`. State relevant conflicts of interest. Cite previous
+contributors even when their work explains most of the result. Use public scholarly credit and
+stable source links. Omit private names, contact details, account identifiers, absolute home paths,
+machine identifiers and credentials. Review your staged diff yourself. The scanner is a backstop.
 
-This repository is for collecting and discussing results. Nothing in it is production-ready.
+## Before opening a pull request
+
+Use Python 3.10+ and run these commands from the repository root. CI uses Python 3.12.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/registry.py
+git add -p
+python tools/scan_sensitive.py
+python tools/gate.py
+python tools/registry.py --check
+ruff check .
+ruff format --check .
+python -m pytest -q
+git diff --cached --check
+```
+
+Stage new files explicitly as well. The scanner checks tracked files. Run it again after staging.
+Code is accepted under Apache-2.0, text and evidence under CC BY 4.0. See [NOTICE](NOTICE).
+Sign your own commits with `git commit -s` to certify the [Developer Certificate of Origin](https://developercertificate.org/).
+A reviewer traces the main number, checks the baseline and limits, and replays the command.
+See [governance](GOVERNANCE.md) for corrections and label changes.

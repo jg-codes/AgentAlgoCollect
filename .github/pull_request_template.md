@@ -1,18 +1,24 @@
-## What this changes
-<!-- result / proposal / reproduction / proof / upstream link / correction -->
+## What can a reviewer check?
 
-## Checklist (author)
-- [ ] One entry, one folder
-- [ ] `python tools/gate.py` and `python tools/registry.py --check` pass
-- [ ] `ruff check .` and `pytest -q` pass
-- [ ] Numbers in the README come from files in `evidence/`
-- [ ] Baseline, budget and hardware named; limits listed; prior work cited
-- [ ] Every claim marked measured, machine-checked or argued
-- [ ] AI assistance stated in `entry.yaml`
-- [ ] `python tools/scan_sensitive.py` passes: no secrets, personal data or machine identifiers
+<!-- State the question or defect, the change and its limits. Link the issue for a result. -->
 
-## Checklist (reviewer)
-- [ ] Flagship number traced from README to evidence file
-- [ ] Baseline is a strong public method; alternatives not run are listed
-- [ ] Reproduction command run
-- [ ] Wording claims no more than the evidence shows
+## How did you check it?
+
+<!-- Exact command, working directory, observed result and first discrepancy, if any. -->
+
+## For results and reproductions
+
+<!-- Remove this section for documentation or tooling changes. -->
+- [ ] One entry, one folder. The proposal issue is linked.
+- [ ] The starting file, prior contributors and strongest baseline are credited.
+- [ ] Inputs, resource limits, repeats, failures and relevant trade-offs are recorded.
+- [ ] The table is generated from linked evidence. Claims and labels match the checks.
+- [ ] The scope of this replay and any AI assistance are explicit.
+
+## Before review
+
+- [ ] Staged files reviewed for private information and redistribution terms.
+- [ ] Registry, gate, sensitive scan, lint, formatting and tests passed.
+- [ ] Contributor sign-off and credits checked.
+
+<!-- Reviewer: trace the main number and replay the command before evaluating the wording. -->

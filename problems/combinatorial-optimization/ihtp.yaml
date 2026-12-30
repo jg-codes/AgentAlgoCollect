@@ -1,0 +1,36 @@
+id: ihtp
+title: Integrated Healthcare Timetabling Problem
+domain: combinatorial-optimization
+as_of: "2026-12-30"
+statement: >-
+  Choose patient admissions, room assignments, operating theater slots and nurse
+  assignments jointly. Respect mandatory admissions, eligibility, capacity and shift
+  constraints while minimizing the weighted penalties for schedule quality and
+  unscheduled elective patients.
+used_in:
+  - Coordinating inpatient, operating theater and nursing capacity on a shared horizon.
+benchmarks:
+  - combinatorial-optimization/ihtp
+state_of_the_art:
+  - method: IHTC 2024 competition ranking
+    result: >-
+      v777v ranked first overall. SDU-IMADA ranked second and won the open-source
+      software prize. The original ranking used the competition protocol.
+    source: https://ihtc2024.github.io/index.html#section11
+    as_of: "2026-12-30"
+  - method: Post-competition upper bounds
+    result: >-
+      The organizers report per-instance feasible costs, solution files and credits.
+      This snapshot combines schedules from multiple contributors. A lower feasible
+      cost tightens one upper bound and leaves the optimality question open.
+    source: https://github.com/ihtc2024/ihtc2024.github.io/blob/50fe1561ce87215b0d0781f36a9474fb2554f849/ihtp/index.html
+    as_of: "2026-12-30"
+pain_points:
+  - Admitting an elective patient may increase room, operating theater and staffing costs.
+  - Comparing different initial schedules can confound inherited quality with search quality.
+  - Choosing successful cases after a search biases an estimate of average solver performance.
+open_dimensions:
+  - quality
+  - robustness
+  - efficiency
+  - verifiability

@@ -354,7 +354,7 @@ def table(entries: list[tuple[Path, Entry]]) -> str:
     out += "\n\n### Benchmarks\n\n" + "\n".join(cat)
     for track in TRACKS:
         rows = [
-            "| Entry | Status | Improves | Flagship result | Claims | Gate |",
+            "| Entry | Status | Dimensions tested | Flagship result | Claims | Gate |",
             "|---|---|---|---|---|---|",
         ]
         for folder, e in entries:

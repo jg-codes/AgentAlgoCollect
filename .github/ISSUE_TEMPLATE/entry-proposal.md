@@ -1,22 +1,20 @@
 ---
 name: Entry proposal
-about: Propose a new entry before opening a pull request
+about: Scope one falsifiable experiment or describe an existing result before a PR
 ---
 
-**Track** (theory / applied / engineering):
+**Question and track** (applied, engineering or theory)
 
-**Problem** (two sentences):
+**Problem and benchmark links** (including domain)
 
-**Baseline** (strongest public method, version):
+**Published method and strongest runnable baseline** (version, omitted alternatives)
 
-**Benchmark** (public set, where to get the files):
+**Inputs and credit** (include earlier solutions and authors where relevant)
 
-**Expected result and metric:**
+**Metric, denominator, compute budget, repeats and failure rule**
 
-**What would refute it:**
+**What would refute the claim?**
 
-**Kind of evidence planned** (measured / machine-checked / argued):
+**What is already known?** (report completed tests, negative results and any choices made after inspection)
 
-**Domain folder:**
-
-**AI assistance:**
+**Planned evidence and AI assistance**
