@@ -11,6 +11,7 @@ used_in:
   - Coordinating inpatient, operating theater and nursing capacity on a shared horizon.
 benchmarks:
   - combinatorial-optimization/ihtp
+  - combinatorial-optimization/ihtp-paired-starts
 state_of_the_art:
   - method: IHTC 2024 competition ranking
     result: >-
